@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moving to the group...</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#ffffff 0%,#e6f0ff 100%);margin:0;padding:0;display:flex;justify-content:center;align-items:center;min-height:100vh}
+  .loading-container{text-align:center;background:#fff;padding:40px;border-radius:20px;box-shadow:0 10px 30px rgba(0,102,204,.1);max-width:420px;width:90%}
+  .spinner{width:50px;height:50px;border:4px solid #e6f0ff;border-top:4px solid #0066cc;border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 20px}
+  @keyframes spin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+  h2{color:#0066cc;margin:0 0 10px}
+  p{color:#666;margin:0 0 16px}
+  .url-display{background:#f8f9fa;padding:10px;border-radius:8px;font-family:monospace;font-size:12px;color:#333;word-break:break-all;margin-top:14px}
+  .disclaimer{background:#fff3cd;border:1px solid #ffeaa7;padding:12px;border-radius:8px;margin-top:16px;font-size:.9rem;color:#856404}
+  .fallback{margin-top:14px}
+  .fallback a{color:#0066cc;text-decoration:none}
+</style>
+</head>
+<body>
+  <div class="loading-container">
+    <div class="spinner"></div>
+    <h2>Automatically redirecting to the group...</h2>
+    <p>Please wait a moment. If you are not redirected, use the link below.</p>
+    <div class="url-display" id="urlDisplay">Loading...</div>
+    <div class="fallback"><a id="manualLink" href="#" target="_blank">Open manually</a></div>
+    <div class="disclaimer">Notice: This page only redirects you to the group/contact link.</div>
+  </div>
+<script>
+(function(){
+  // You can change these to your real links; one will be picked randomly
+  var phone = '91xxxxxxxxxx';
+  var message = encodeURIComponent('Hello, I would like to join.');
+  var defaultWa = 'https://wa.me/' + phone + '?text=' + message;
+  var urls = [ defaultWa ];
+  var targetUrl = urls[Math.floor(Math.random() * urls.length)] || defaultWa;
+  var urlDisplay = document.getElementById('urlDisplay');
+  var manualLink = document.getElementById('manualLink');
+  urlDisplay.textContent = 'Target: ' + targetUrl;
+  manualLink.href = targetUrl;
+  setTimeout(function(){ window.location.href = targetUrl; }, 2000);
+})();
+</script>
+</body>
+</html>
